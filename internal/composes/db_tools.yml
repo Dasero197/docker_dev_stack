@@ -9,7 +9,7 @@ include:
 
 services:
   phpmyadmin:
-    image: phpmyadmin@sha256:85a2b4eb2da6ca24d8966b211f83906bf9c3cc57f53f1d4f729b4b85395d389d
+    image: phpmyadmin@sha256:fdc649bd0f1aeef696807e6fe26fb727ccb82aea8505cf2740719b0132ab4fcd
     container_name: phpmyadmin
     profiles: ["db_tools", "phpmyadmin"]
     environment:
@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
 
   pgadmin:
-    image: dpage/pgadmin4@sha256:cefc4cc6b7d9d71a9e81e76fb9d7e14038ab5661b539a190eea1b63fa612589a
+    image: dpage/pgadmin4@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83
     container_name: pgadmin
     profiles: ["db_tools", "pgadmin"]
     environment:
@@ -97,7 +97,7 @@ services:
     restart: unless-stopped
 
   adminer:
-    image: adminer@sha256:cc64d253db4f016cbcff2ff2f01e60ed07e74f38b4398f84d3c4fae4b5ce0e07
+    image: adminer@sha256:cb8e97bff72b58e911743a0609075446bc0881fb7eca79137d8bc73736840a2b
     container_name: adminer
     profiles: ["db_tools", "adminer"]
     environment:

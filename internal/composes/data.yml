@@ -5,7 +5,7 @@
 
 services:
   jupyter:
-    image: quay.io/jupyter/datascience-notebook:2026-05-11
+    image: quay.io/jupyter/datascience-notebook:2026-11-23
     container_name: jupyter
     profiles: ["data", "jupyter"]
     environment:

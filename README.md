@@ -274,9 +274,9 @@ Voici la liste de tous les services embarqués, pourquoi ils sont là, et dans q
   - **Cas d'usage :** Ajouter du temps réel à vos apps (chat en direct, notifications, rafraîchissement en temps réel) sans payer pour Pusher.
 
 ### 📦 Stockage S3 (`profile: storage`)
-- **MinIO** (`http://minio.<suffix>`)
-  - **Pourquoi ?** Le clone local parfait d'Amazon S3.
-  - **Cas d'usage :** Si votre application doit uploader, stocker ou manipuler des fichiers/images/vidéos dans le Cloud, MinIO simule parfaitement S3. Vous utilisez les mêmes SDK (ex: Boto3 en Python) mais le stockage reste sur votre PC.
+- **RustFS** (`http://rustfs.<suffix>`)
+  - **Pourquoi ?** Alternative Rust-native, compatible S3, pensée pour des performances élevées et une forte sobriété système.
+  - **Cas d'usage :** Déployer un backend S3 local performant pour des workloads IA, data lake ou fichiers volumineux, tout en restant compatible avec les SDK S3.
 
 ### 🤖 Automatisation (`profile: automation`)
 - **n8n** (`http://n8n.<suffix>`)
@@ -338,7 +338,7 @@ Utilisez `docker compose --profile <profile>` pour démarrer une catégorie comp
   - `office` : Stirling-PDF (`stirling_pdf`), Reactive Resume (`reactive_resume`), Excalidraw (`excalidraw`)
   - `api_tools` : Hoppscotch (`hoppscotch`), Swagger Editor (`swagger_editor`), Prism Mock (`prism_mock`), JSONJoy Builder (`jsonjoy_builder`)
   - `messaging` : Mailpit (`mailpit`), RabbitMQ (`rabbitmq`), Soketi (`soketi`)
-  - `storage` : MinIO (`minio`)
+  - `storage` : RustFS (`rustfs`)
   - `automation` : n8n (`n8n`)
   - `data` : JupyterLab (`jupyter`)
   - `search` : Meilisearch (`meilisearch`)
@@ -355,7 +355,7 @@ Utilisez `docker compose --profile <profile>` pour démarrer une catégorie comp
   - Office : `stirling_pdf`, `excalidraw`, `reactive_resume`
   - Ops : `portainer`, `dozzle`
   - OSINT : `flowsint`
-  - Search / Storage / Sync / Data / QA : `meilisearch`, `minio`, `syncthing`, `jupyter`, `sonarqube`
+  - Search / Storage / Sync / Data / QA : `meilisearch`, `rustfs`, `syncthing`, `jupyter`, `sonarqube`
 
 ### Mapping DB → profils individuels
 
@@ -377,8 +377,8 @@ docker compose --profile db up -d
 # Démarrer uniquement Hoppscotch
 docker compose --profile hoppscotch up -d
 
-# Démarrer MinIO et Jupyter
-docker compose --profile minio --profile jupyter up -d
+# Démarrer RustFS et Jupyter
+docker compose --profile rustfs --profile jupyter up -d
 ```
 
 
@@ -410,8 +410,16 @@ Pour que vos applications (front/back) puissent communiquer avec ces outils, voi
 | Redis | `localhost` | `redis` | 6379 |
 | Mailpit SMTP | `localhost` | `mailpit` | 1025 |
 | RabbitMQ AMQP | `localhost` | `rabbitmq` | 5672 |
-| MinIO API | `localhost` | `minio` | 9000 |
+| RustFS Web UI | `http://rustfs.me` | `rustfs` | 9001 |
+| RustFS API | `http://rustfs-api.me` | `rustfs` | 9000 |
 | Meilisearch | `localhost` | `meilisearch` | 7700 |
+
+### RustFS
+
+| Service | URL publique | Port interne | Description |
+|---|---|---:|---|
+| Web UI | `http://rustfs.me` | 9001 | Console d’administration RustFS |
+| API S3 | `http://rustfs-api.me` | 9000 | Endpoint S3 compatible pour vos clients |
 
 *(Les identifiants par défaut sont définis dans votre fichier `.env` via `GLOBAL_USER` et `GLOBAL_PASSWORD`)*
 

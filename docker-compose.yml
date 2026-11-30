@@ -11,7 +11,7 @@
 #    - office       : Stirling-PDF, Reactive Resume, Excalidraw
 #    - api_tools    : Hoppscotch, Swagger Editor, Prism Mock, JSONJoy Builder
 #    - messaging    : Mailpit, RabbitMQ, Soketi
-#    - storage      : MinIO
+#    - storage      : RustFS
 #    - automation   : n8n
 #    - data         : JupyterLab
 #    - search       : Meilisearch
@@ -57,7 +57,8 @@ volumes:
   postgres_data:
   redis_data:
   mongo_data:
-  minio_data:
+  rustfs_data:
+  rustfs_logs:
   portainer_data:
   pgadmin_data:
   rabbitmq_data:

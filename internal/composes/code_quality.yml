@@ -9,7 +9,7 @@ include:
 
 services:
   sonarqube:
-    image: sonarqube@sha256:35bedac3f40cda75969890da59b17d577770844fe6ef659206c678a8e00921c7
+    image: sonarqube@sha256:7b2296713a92b8ea0dd7a083a25faadc59376c9a1e6daf2744a89711c54ea1ba
     container_name: sonarqube
     profiles: ["code_quality", "sonarqube"]
     environment:

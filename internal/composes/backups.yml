@@ -1,6 +1,6 @@
 services:
   autobackup:
-    image: offen/docker-volume-backup:v2.48.2
+    image: offen/docker-volume-backup:v2.50.2
     container_name: devstack-autobackup
     profiles: ["autobackup"]
     restart: unless-stopped
@@ -104,7 +104,8 @@ services:
       - postgres_data:/backup/postgres_data:ro
       - redis_data:/backup/redis_data:ro
       - mongo_data:/backup/mongo_data:ro
-      - minio_data:/backup/minio_data:ro
+      - rustfs_data:/backup/rustfs_data:ro
+      - rustfs_logs:/backup/rustfs_logs:ro
       - portainer_data:/backup/portainer_data:ro
       - pgadmin_data:/backup/pgadmin_data:ro
       - rabbitmq_data:/backup/rabbitmq_data:ro

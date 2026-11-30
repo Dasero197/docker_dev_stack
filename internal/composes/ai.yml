@@ -11,9 +11,7 @@ include:
 
 services:
   omniroute:
-    build:
-      context: ../..
-      dockerfile: internal/dockerfile/omniroute.dockerfile
+    image: diegosouzapw/omniroute:latest-web-bun
     container_name: omniroute
     profiles: ["ai", "omniroute", "devtools"]
     env_file:
