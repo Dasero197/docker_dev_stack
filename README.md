@@ -193,9 +193,9 @@ Voici la liste de tous les services embarqués, pourquoi ils sont là, et dans q
   - **Pourquoi ?** Il intercepte le trafic et le redirige vers vos conteneurs. Fini les conflits de ports (ex: `localhost:8080`, `localhost:8081`). Grâce à Traefik, chaque service obtient une belle URL personnalisée en `.<suffix>`.
 
 ### 🤖 Passerelle IA (`profile: ai`)
-- **OmniRoute** (`http://omniroute.<suffix>`)
+- **OmniRoute** (`http://omniroute.<suffix>` ou `http://localhost:20128`)
   - **Pourquoi ?** Passerelle IA (AI Gateway) et routeur d'API multi-modèles (LLM proxy/router).
-  - **Cas d'usage :** Centraliser la gestion de vos clés d'API IA et alimenter vos assistants CLI et éditeurs (Claude Code, Cursor, Copilot, Codex, etc.) via un point d'entrée unique et maîtrisé en local. *(Nécessite le profil `db` avec Redis).*
+  - **Cas d'usage :** Centraliser la gestion de vos clés d'API IA et alimenter vos assistants CLI et éditeurs (Claude Code, Cursor, Copilot, Codex, etc.) via un point d'entrée unique et maîtrisé en local. L'accès localhost est limité à la machine hôte. *(Nécessite le profil `db` avec Redis).*
 
 ### 🐳 Gestion & Surveillance Docker (`profile: ops`)
 - **Homepage** (`http://home.<suffix>`)
